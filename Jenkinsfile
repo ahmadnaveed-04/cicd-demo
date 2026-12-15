@@ -16,7 +16,7 @@ pipeline {
         stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv('sonar-server') {
-                    sh 'mvn -B sonar:sonar -Dsonar.projectKey=cicd-demo -Dsonar.projectName=cicd-demo'
+                    sh 'mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=cicd-demo -Dsonar.projectName=cicd-demo'
                 }
             }
         }
