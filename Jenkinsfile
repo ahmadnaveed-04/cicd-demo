@@ -12,5 +12,13 @@ pipeline {
                 sh 'mvn -B clean package'
             }
         }
+
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('sonar-server') {
+                    sh 'mvn -B sonar:sonar -Dsonar.projectKey=cicd-demo -Dsonar.projectName=cicd-demo'
+                }
+            }
+        }
     }
 }
