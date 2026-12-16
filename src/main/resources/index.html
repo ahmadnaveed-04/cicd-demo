@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmad | My Website</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e1b4b 50%, #312e81);
+    color: #e2e8f0;
+    min-height: 100vh;
+  }
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    max-width: 960px; margin: 0 auto; padding: 20px;
+  }
+  nav b { font-size: 20px; color: #fff; }
+  nav a { color: #94a3b8; text-decoration: none; margin-left: 20px; }
+  nav a:hover { color: #fff; }
+  .hero { max-width: 960px; margin: 0 auto; padding: 70px 20px 40px; }
+  .hero h1 { font-size: 48px; color: #fff; line-height: 1.15; }
+  .hero h1 span { color: #818cf8; }
+  .hero p { margin-top: 16px; font-size: 18px; color: #94a3b8; max-width: 600px; line-height: 1.6; }
+  .btn {
+    display: inline-block; margin-top: 26px; padding: 12px 26px;
+    background: #6366f1; color: #fff; border-radius: 10px; text-decoration: none;
+  }
+  section { max-width: 960px; margin: 0 auto; padding: 40px 20px; }
+  h2 { font-size: 26px; color: #fff; margin-bottom: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .card {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px; padding: 22px;
+  }
+  .card h3 { color: #fff; margin-bottom: 8px; }
+  .card p { color: #94a3b8; font-size: 14px; line-height: 1.5; }
+  footer { text-align: center; color: #64748b; padding: 40px 20px; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <b>Ahmad</b>
+  <div><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+</nav>
+
+<div class="hero">
+  <h1>Hi, main <span>Ahmad</span> hoon</h1>
+  <p>Main DevOps seekh raha hoon. Ye website meri apni CI/CD pipeline se khud deploy hui hai.</p>
+  <a class="btn" href="#contact">Mujh se raabta karo</a>
+</div>
+
+<section id="about">
+  <h2>About me</h2>
+  <div class="card"><p>Yahan apne baare mein 2-3 lines likho: kya parhte ho, kya seekh rahe ho, kya banana chahte ho.</p></div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="grid">
+    <div class="card"><h3>AWS</h3><p>EC2 servers, security groups</p></div>
+    <div class="card"><h3>Jenkins</h3><p>Automatic build aur deploy</p></div>
+    <div class="card"><h3>Docker</h3><p>Images aur containers</p></div>
+    <div class="card"><h3>SonarQube</h3><p>Code quality check</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="card"><p>Email: apna-email@example.com<br>GitHub: github.com/ahmadnaveed-04</p></div>
+</section>
+
+<footer>Built with Jenkins, SonarQube, Docker and AWS</footer>
+
+</body>
+</html>
