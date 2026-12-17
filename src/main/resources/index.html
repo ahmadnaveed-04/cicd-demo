@@ -1,12 +1,3 @@
-package com.example;
-
-import com.sun.net.httpserver.HttpServer;
-import java.net.InetSocketAddress;
-import java.nio.charset.StandardCharsets;
-
-public class App {
-
-    private static final String PAGE = """
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -67,30 +58,3 @@ public class App {
     <div class="card"><div class="step">STEP 3</div><div class="icon">&#128269;</div><h3>SonarQube</h3><p>Code ki quality aur ghaltiyan check hoti hain.</p></div>
     <div class="card"><div class="step">STEP 4</div><div class="icon">&#128051;</div><h3>Docker Hub</h3><p>Image banti hai aur online save hoti hai.</p></div>
     <div class="card"><div class="step">STEP 5</div><div class="icon">&#9729;&#65039;</div><h3>AWS Server</h3><p>Naya container chalta hai aur website update hoti hai.</p></div>
-  </div>
-
-  <h2>Is project mein</h2>
-  <div class="stats">
-    <div class="stat"><b>3</b><small>AWS servers</small></div>
-    <div class="stat"><b>5</b><small>Pipeline stages</small></div>
-    <div class="stat"><b>0</b><small>Manual steps</small></div>
-  </div>
-
-  <footer>Built with Jenkins, SonarQube, Docker and AWS</footer>
-</div>
-</body>
-</html>
-""";
-
-    public static void main(String[] args) throws Exception {
-        HttpServer server = HttpServer.create(new InetSocketAddress(8080), 0);
-        server.createContext("/", exchange -> {
-            byte[] body = PAGE.getBytes(StandardCharsets.UTF_8);
-            exchange.getResponseHeaders().set("Content-Type", "text/html; charset=utf-8");
-            exchange.sendResponseHeaders(200, body.length);
-            exchange.getResponseBody().write(body);
-            exchange.close();
-        });
-        server.start();
-    }
-}
