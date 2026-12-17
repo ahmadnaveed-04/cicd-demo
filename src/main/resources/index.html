@@ -1,338 +1,96 @@
+package com.example;
+
+import com.sun.net.httpserver.HttpServer;
+import java.net.InetSocketAddress;
+import java.nio.charset.StandardCharsets;
+
+public class App {
+
+    private static final String PAGE = """
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevOps Automation Pipeline</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            background-color: #0f172a;
-            color: white;
-        }
-
-        header {
-            background-color: #111827;
-            padding: 20px 50px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        header h2 {
-            color: #38bdf8;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 20px;
-        }
-
-        nav a:hover {
-            color: #38bdf8;
-        }
-
-        .hero {
-            text-align: center;
-            padding: 80px 20px;
-        }
-
-        .hero h1 {
-            font-size: 42px;
-            margin-bottom: 20px;
-        }
-
-        .hero span {
-            color: #38bdf8;
-        }
-
-        .hero p {
-            color: #cbd5e1;
-            font-size: 18px;
-            margin-bottom: 30px;
-        }
-
-        .hero button {
-            background-color: #0284c7;
-            color: white;
-            border: none;
-            padding: 13px 30px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 16px;
-        }
-
-        .hero button:hover {
-            background-color: #0369a1;
-        }
-
-        .pipeline {
-            padding: 50px 30px;
-            text-align: center;
-        }
-
-        .pipeline h2 {
-            font-size: 32px;
-            margin-bottom: 40px;
-        }
-
-        .steps {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .step {
-            background-color: #1e293b;
-            width: 190px;
-            padding: 30px 15px;
-            border-radius: 10px;
-            border: 1px solid #334155;
-            transition: 0.3s;
-        }
-
-        .step:hover {
-            transform: translateY(-8px);
-            border-color: #38bdf8;
-        }
-
-        .step h3 {
-            color: #38bdf8;
-            margin-bottom: 12px;
-        }
-
-        .step p {
-            color: #cbd5e1;
-            font-size: 14px;
-        }
-
-        .arrow {
-            font-size: 30px;
-            color: #38bdf8;
-        }
-
-        .about {
-            padding: 60px 30px;
-            text-align: center;
-            background-color: #111827;
-        }
-
-        .about h2 {
-            font-size: 30px;
-            margin-bottom: 20px;
-        }
-
-        .about p {
-            color: #cbd5e1;
-            max-width: 750px;
-            margin: auto;
-            line-height: 1.8;
-        }
-
-        .features {
-            padding: 50px 30px;
-            text-align: center;
-        }
-
-        .features h2 {
-            font-size: 30px;
-            margin-bottom: 30px;
-        }
-
-        .feature-container {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .feature {
-            background-color: #1e293b;
-            width: 250px;
-            padding: 25px;
-            border-radius: 10px;
-        }
-
-        .feature h3 {
-            color: #38bdf8;
-            margin-bottom: 15px;
-        }
-
-        .feature p {
-            color: #cbd5e1;
-            line-height: 1.6;
-        }
-
-        footer {
-            background-color: #111827;
-            text-align: center;
-            padding: 25px;
-            color: #94a3b8;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My CI/CD Pipeline</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+    color: #e2e8f0;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 48px 20px; }
+  .badge {
+    display: inline-block; padding: 6px 14px; border-radius: 999px;
+    background: rgba(34,197,94,0.15); color: #4ade80; font-size: 14px;
+    border: 1px solid rgba(74,222,128,0.4);
+  }
+  h1 { font-size: 46px; margin: 20px 0 12px; line-height: 1.15; color: #fff; }
+  h1 span { color: #818cf8; }
+  .sub { font-size: 18px; color: #94a3b8; max-width: 640px; line-height: 1.6; }
+  h2 { margin: 56px 0 20px; font-size: 24px; color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; }
+  .card {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px; padding: 22px 18px; text-align: center;
+  }
+  .card .icon { font-size: 34px; margin-bottom: 10px; }
+  .card h3 { font-size: 17px; color: #fff; margin-bottom: 6px; }
+  .card p { font-size: 14px; color: #94a3b8; line-height: 1.5; }
+  .step { color: #818cf8; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+  .stats { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+  .stat {
+    flex: 1; min-width: 140px; background: rgba(129,140,248,0.12);
+    border-radius: 14px; padding: 18px; text-align: center;
+  }
+  .stat b { display: block; font-size: 28px; color: #fff; }
+  .stat small { color: #94a3b8; }
+  footer { margin-top: 64px; text-align: center; color: #64748b; font-size: 14px; }
+</style>
 </head>
-
 <body>
+<div class="wrap">
+  <span class="badge">&#9679; Live and deployed automatically</span>
+  <h1>Hello from my <span>CI/CD pipeline</span></h1>
+  <p class="sub">
+    Is website ko kisi ne haath se upload nahi kiya. Code GitHub par push hua,
+    aur baaqi sab kuch Jenkins ne khud kiya: build, quality check, Docker image
+    aur deploy.
+  </p>
 
-    <header>
-        <h2>DevOps Automation</h2>
+  <h2>Pipeline kaise chalti hai</h2>
+  <div class="grid">
+    <div class="card"><div class="step">STEP 1</div><div class="icon">&#128221;</div><h3>GitHub</h3><p>Code push hota hai aur webhook Jenkins ko bulata hai.</p></div>
+    <div class="card"><div class="step">STEP 2</div><div class="icon">&#128295;</div><h3>Jenkins + Maven</h3><p>Code build hota hai aur app.jar banta hai.</p></div>
+    <div class="card"><div class="step">STEP 3</div><div class="icon">&#128269;</div><h3>SonarQube</h3><p>Code ki quality aur ghaltiyan check hoti hain.</p></div>
+    <div class="card"><div class="step">STEP 4</div><div class="icon">&#128051;</div><h3>Docker Hub</h3><p>Image banti hai aur online save hoti hai.</p></div>
+    <div class="card"><div class="step">STEP 5</div><div class="icon">&#9729;&#65039;</div><h3>AWS Server</h3><p>Naya container chalta hai aur website update hoti hai.</p></div>
+  </div>
 
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#pipeline">Pipeline</a>
-            <a href="#about">About</a>
-            <a href="#features">Features</a>
-        </nav>
-    </header>
+  <h2>Is project mein</h2>
+  <div class="stats">
+    <div class="stat"><b>3</b><small>AWS servers</small></div>
+    <div class="stat"><b>5</b><small>Pipeline stages</small></div>
+    <div class="stat"><b>0</b><small>Manual steps</small></div>
+  </div>
 
-    <section class="hero" id="home">
-        <h1>DevOps <span>Automation Pipeline</span></h1>
-
-        <p>
-            Automate Your Software Development and Deployment
-            Using Modern DevOps Tools.
-        </p>
-
-        <button onclick="startPipeline()">Explore Pipeline</button>
-    </section>
-
-    <section class="pipeline" id="pipeline">
-
-        <h2>Our DevOps CI/CD Pipeline</h2>
-
-        <div class="steps">
-
-            <div class="step">
-                <h3>01. AWS</h3>
-                <p>
-                    Cloud Infrastructure and Server
-                    Management.
-                </p>
-            </div>
-
-            <div class="arrow">→</div>
-
-            <div class="step">
-                <h3>02. Jenkins</h3>
-                <p>
-                    Automated Build and Continuous
-                    Integration.
-                </p>
-            </div>
-
-            <div class="arrow">→</div>
-
-            <div class="step">
-                <h3>03. SonarQube</h3>
-                <p>
-                    Code Quality Analysis and
-                    Bug Detection.
-                </p>
-            </div>
-
-            <div class="arrow">→</div>
-
-            <div class="step">
-                <h3>04. Jenkins</h3>
-                <p>
-                    Automated Pipeline and
-                    Deployment Preparation.
-                </p>
-            </div>
-
-            <div class="arrow">→</div>
-
-            <div class="step">
-                <h3>05. Docker</h3>
-                <p>
-                    Containerization and
-                    Application Deployment.
-                </p>
-            </div>
-
-        </div>
-    </section>
-
-    <section class="about" id="about">
-
-        <h2>About DevOps Automation</h2>
-
-        <p>
-            DevOps Automation is a modern approach to software engineering and 
-            development that combines development and operations.
-            This project demonstrates a CI/CD pipeline using AWS,
-            Jenkins, SonarQube and Docker. AWS provides cloud
-            infrastructure, Jenkins automates the build process,
-            SonarQube checks code quality, Jenkins manages the
-            deployment pipeline, and Docker packages the application
-            into containers for deployment.
-        </p>
-
-    </section>
-
-    <section class="features" id="features">
-
-        <h2>Technologies Used</h2>
-
-        <div class="feature-container">
-
-            <div class="feature">
-                <h3>AWS Cloud</h3>
-                <p>
-                    Provides scalable cloud infrastructure
-                    for hosting applications.
-                </p>
-            </div>
-
-            <div class="feature">
-                <h3>Jenkins</h3>
-                <p>
-                    Automates software builds,
-                    testing and CI/CD workflows.
-                </p>
-            </div>
-
-            <div class="feature">
-                <h3>SonarQube</h3>
-                <p>
-                    Analyzes source code to improve
-                    software quality and security.
-                </p>
-            </div>
-
-            <div class="feature">
-                <h3>Docker</h3>
-                <p>
-                    Creates containers to run and
-                    deploy applications consistently.
-                </p>
-            </div>
-
-        </div>
-
-    </section>
-
-    <footer>
-        <p>© 2026 DevOps Automation Project | AWS | Jenkins | SonarQube | Docker</p>
-    </footer>
-
-    <script>
-        function startPipeline() {
-            document.getElementById("pipeline").scrollIntoView({
-                behavior: "smooth"
-            });
-        }
-    </script>
-
+  <footer>Built with Jenkins, SonarQube, Docker and AWS</footer>
+</div>
 </body>
 </html>
+""";
+
+    public static void main(String[] args) throws Exception {
+        HttpServer server = HttpServer.create(new InetSocketAddress(8080), 0);
+        server.createContext("/", exchange -> {
+            byte[] body = PAGE.getBytes(StandardCharsets.UTF_8);
+            exchange.getResponseHeaders().set("Content-Type", "text/html; charset=utf-8");
+            exchange.sendResponseHeaders(200, body.length);
+            exchange.getResponseBody().write(body);
+            exchange.close();
+        });
+        server.start();
+    }
+}
